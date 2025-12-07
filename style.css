@@ -1,0 +1,241 @@
+/* --- Variables & Reset --- */
+:root {
+    --primary-color: #007bff; /* Changed to a standard tech blue */
+    --secondary-color: #0056b3;
+    --dark-color: #333;
+    --light-color: #f8f9fa;
+    --text-color: #555;
+    --white: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--white);
+    scroll-behavior: smooth;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Utilities --- */
+.highlight { color: var(--primary-color); }
+
+.btn {
+    display: inline-block;
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 10px 25px;
+    border: 1px solid var(--primary-color);
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+.btn:hover { background: var(--secondary-color); }
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary-color);
+    margin-left: 10px;
+}
+.btn-outline:hover {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.section { padding: 60px 0; }
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    color: var(--dark-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.bg-light { background-color: var(--light-color); }
+
+/* --- Navbar --- */
+.navbar {
+    background: var(--white);
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+}
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.logo { font-size: 1.8rem; color: var(--dark-color); }
+.nav-links { display: flex; }
+.nav-links li { margin-left: 20px; }
+.nav-links a { font-weight: 500; transition: 0.3s; }
+.nav-links a:hover { color: var(--primary-color); }
+
+/* --- Hero --- */
+.hero {
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+.hero h1 { font-size: 3.5rem; color: var(--dark-color); margin: 10px 0; }
+.hero .subtitle { font-size: 1.2rem; margin-bottom: 20px; color: #666; }
+
+/* New styles for the profile picture dial */
+.profile-img-container {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 25px auto; /* Center horizontally, add space below */
+    border-radius: 50%; /* Makes it round */
+    border: 6px solid var(--primary-color); /* The "dial" border */
+    overflow: hidden; /* Clips the image to the circle */
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3); /* Adds a glow effect */
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image covers the area without distortion */
+}
+
+/* --- About & Skills --- */
+.about-content { text-align: center; max-width: 800px; margin: 0 auto; }
+.skills { margin-top: 30px; }
+.tag {
+    background: var(--dark-color);
+    color: var(--white);
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    margin: 5px;
+    display: inline-block;
+}
+
+/* --- Education Timeline --- */
+.timeline {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+}
+.timeline-item {
+    background: var(--white);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--primary-color);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.timeline-item h3 { color: var(--dark-color); margin-bottom: 5px; }
+.timeline-item .institution { font-weight: bold; color: #555; }
+.timeline-item .date, .timeline-item .grade { font-size: 0.9rem; color: #777; }
+
+/* --- Projects --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+.card {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+.card:hover { transform: translateY(-5px); }
+.card-image { height: 200px; width: 100%; }
+.color-1 img{ 
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+ } /* IPL Blue-ish */
+
+.color-2 img{ 
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+ } 
+
+.card-info { padding: 20px; }
+.tech-stack { font-size: 0.85rem; color: #666; margin: 10px 0; }
+.btn-small {
+    display: inline-block;
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* --- Achievements --- */
+.achievement-list {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.achievement-list li {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+}
+.achievement-list li i {
+    color: #f1c40f; /* Gold color for trophies */
+    margin-right: 15px;
+    width: 25px;
+    text-align: center;
+}
+
+/* --- Contact --- */
+.contact-content { text-align: center; }
+.contact-details { margin: 20px 0; font-size: 1.1rem; }
+.contact-details p { margin: 10px 0; }
+.contact-details a { color: var(--primary-color); }
+.socials a {
+    font-size: 2rem;
+    margin: 0 15px;
+    color: var(--dark-color);
+    transition: 0.3s;
+}
+.socials a:hover { color: var(--primary-color); }
+
+/* --- Footer --- */
+footer {
+    background: var(--dark-color);
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .navbar { height: auto; padding: 15px 0; }
+    .navbar .container { flex-direction: column; }
+    .nav-links { margin-top: 15px; flex-wrap: wrap; justify-content: center; }
+    .nav-links li { margin: 5px 10px; }
+    .profile-img-container { width: 150px; height: 150px; } /* Smaller on mobile */
+}
